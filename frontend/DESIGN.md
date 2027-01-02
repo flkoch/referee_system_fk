@@ -223,6 +223,7 @@ For every pull request that changes the interface:
 
 ## Changes
 
+- **2027-01** — Contest feedback rates the positioning twice, in Tachi-waza (standing) and in Ne-waza (ground): eight sliders.
 - **2027-01** — _Grades and exams_: one's own contest feedback sits with its event, next to the grade, instead of in a card of its own.
 - **2027-01** — The ranking is shown to the groups _Ranking Viewer_ and _Detailed Ranking Viewer_ only; without them the top bar has no entry and the page says it may not be viewed.
 - **2027-01** — _Ranking_ in the top bar: a compact list for everyone and a table by event (a tab) for the admins, observers and viewers of a category, with fixed left columns and columns coloured by category.

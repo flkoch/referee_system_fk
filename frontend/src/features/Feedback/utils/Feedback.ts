@@ -10,7 +10,8 @@ import api, { getRequest } from "../../../lib/api";
 export const CRITERIA = [
     { name: "score", positions: ["wrongPerson", "wrongScore", "rightHesitant", "right"], ideal: 3 },
     { name: "penalty", positions: ["tooEarly", "justRight", "tooLate"], ideal: 1 },
-    { name: "positioning", positions: ["tooClose", "justRight", "tooFar"], ideal: 1 },
+    { name: "positioning_tachiwaza", positions: ["tooClose", "justRight", "tooFar"], ideal: 1 },
+    { name: "positioning_newaza", positions: ["tooClose", "justRight", "tooFar"], ideal: 1 },
     { name: "voice", positions: ["tooHesitant", "justRight", "tooForceful"], ideal: 1 },
     { name: "gestures", positions: ["hesitant", "unclear", "goodGestures", "heldTooLong"], ideal: 2 },
     { name: "teamwork", positions: ["noCommunication", "takesInput", "twoWay"], ideal: 2 },

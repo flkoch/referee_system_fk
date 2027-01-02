@@ -324,6 +324,24 @@ class OwnFeedbackListTests(FeedbackTestCase):
         self.assertEqual(len(many), len(one))
 
 
+class PositioningOfVersion12Tests(FeedbackTestCase):
+    def test_the_single_positioning_rating_counts_for_tachiwaza(self):
+        response = self.post(positioning=3)
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        entry = ContestFeedback.objects.get()
+        self.assertEqual(entry.positioning_tachiwaza, 3)
+        self.assertIsNone(entry.positioning_newaza)
+        response = self.client.patch(
+            reverse("feedback-detail", args=[entry.pk]),
+            {"positioning": None, "positioning_newaza": 1},
+            format="json",
+        )
+        entry.refresh_from_db()
+        self.assertEqual(
+            (entry.positioning_tachiwaza, entry.positioning_newaza), (None, 1)
+        )
+
+
 class ChangeFeedbackTests(FeedbackTestCase):
     def patch(self, entry, user=None, **data):
         if user is not None:

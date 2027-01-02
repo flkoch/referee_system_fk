@@ -31,7 +31,8 @@
   "criteria": {
     "score": "Wertung",
     "penalty": "Strafe (Shido)",
-    "positioning": "Position",
+    "positioning_tachiwaza": "Position: Tachi-waza (Stand)",
+    "positioning_newaza": "Position: Ne-waza (Boden)",
     "voice": "Stimme",
     "gestures": "Gesten",
     "teamwork": "Teamarbeit",

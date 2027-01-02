@@ -32,7 +32,8 @@
   "criteria": {
     "score": "Score",
     "penalty": "Pénalité (shido)",
-    "positioning": "Placement",
+    "positioning_tachiwaza": "Placement : tachi-waza (debout)",
+    "positioning_newaza": "Placement : ne-waza (au sol)",
     "voice": "Voix",
     "gestures": "Gestes",
     "teamwork": "Travail d'équipe",

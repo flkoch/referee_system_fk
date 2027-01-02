@@ -74,6 +74,24 @@ class ContestFeedbackSerializer(serializers.ModelSerializer):
         user = self.context["request"].user
         return user.has_perm("competition.delete_contestfeedback")
 
+    def to_internal_value(self, data: Any) -> dict[str, Any]:
+        """Accept the one positioning rating of version 1.2.
+
+        A page loaded before the update, and an entry it kept while offline,
+        still send `positioning`. It counts for Tachi-waza, as the stored
+        ratings do.
+
+        Args:
+            data: The request data.
+
+        Returns:
+            The validated fields.
+        """
+        if "positioning" in data:
+            data = data.copy()
+            data.setdefault("positioning_tachiwaza", data["positioning"])
+        return super().to_internal_value(data)
+
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         """Check the entry as a whole.
 

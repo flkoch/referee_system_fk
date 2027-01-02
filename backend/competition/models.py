@@ -745,8 +745,9 @@ class ContestFeedback(SoftDeleteModel):
         "score": 6,
         # Too early, just right, too late or missed.
         "penalty": 4,
-        # Too close, just right, too far.
-        "positioning": 4,
+        # Too close, just right, too far: standing and on the ground.
+        "positioning_tachiwaza": 4,
+        "positioning_newaza": 4,
         # Too hesitant, just right, too forceful.
         "voice": 4,
         # Hesitant, unclear form, good, held too long.
@@ -792,7 +793,12 @@ class ContestFeedback(SoftDeleteModel):
     )
     score = _rating(_("Score"), RATINGS["score"])
     penalty = _rating(_("Penalty"), RATINGS["penalty"])
-    positioning = _rating(_("Positioning"), RATINGS["positioning"])
+    positioning_tachiwaza = _rating(
+        _("Positioning in Tachi-waza"), RATINGS["positioning_tachiwaza"]
+    )
+    positioning_newaza = _rating(
+        _("Positioning in Ne-waza"), RATINGS["positioning_newaza"]
+    )
     voice = _rating(_("Voice"), RATINGS["voice"])
     gestures = _rating(_("Gestures"), RATINGS["gestures"])
     teamwork = _rating(_("Teamwork"), RATINGS["teamwork"])
@@ -815,7 +821,8 @@ class ContestFeedback(SoftDeleteModel):
             for name, steps in (
                 ("score", 6),
                 ("penalty", 4),
-                ("positioning", 4),
+                ("positioning_tachiwaza", 4),
+                ("positioning_newaza", 4),
                 ("voice", 4),
                 ("gestures", 6),
                 ("teamwork", 4),

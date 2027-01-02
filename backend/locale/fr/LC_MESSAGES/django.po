@@ -2158,8 +2158,11 @@ msgstr "Score"
 msgid "Penalty"
 msgstr "Pénalité"
 
-msgid "Positioning"
-msgstr "Placement"
+msgid "Positioning in Tachi-waza"
+msgstr "Placement en tachi-waza"
+
+msgid "Positioning in Ne-waza"
+msgstr "Placement en ne-waza"
 
 msgid "Voice"
 msgstr "Voix"
